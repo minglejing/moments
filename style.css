@@ -1,3 +1,101 @@
+/* SEQUENCER///////////////////////////////////////////////// */
+
+.sequencer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #fff;
+  padding: 10px;
+  width: 80%;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  border-radius: 8px;
+}
+
+.sequencer-row {
+  display: flex;
+  gap: 2px;
+}
+
+.sequencer-cell {
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  background: #555;
+  cursor: pointer;
+}
+
+.sequencer-cell.active {
+  background: #3ecaff;
+}
+
+/* controls///////////////////////////////////////////////////// */
+
+.controls {
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.control-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  background-color: #3ecaff;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.control-button:hover {
+  background-color: #b8ffdc;
+}
+
+.current-step {
+  background: #444;
+}
+
+.current-step.active {
+  background: #ff9a30;
+}
+.sequencer-cell {
+  width: 40px;
+  height: 40px;
+  background: #555;
+  cursor: pointer;
+}
+
+/* Piano key styling */
+.sequencer-cell[data-note*="#"] {
+  background: #ff9a30;
+}
+
+.sequencer-cell[data-note*="#"].active {
+  background: #ff44db;
+}
+
+.sequencer-cell:not([data-note*="#"]) {
+  background: #ff9a30;
+}
+
+.sequencer-cell:not([data-note*="#"]).active {
+  background: #ff44db;
+}
+
+.sequencer-cell:hover{
+  background: #b8ffdc;
+}
+
+.current-step:active {
+  background: #b8ffdc;
+}
+
+.current-step:not([data-note*="#"]) {
+  background: #beff4a;
+}
+
 .piano {
   display: flex;
   justify-content: center;
@@ -38,101 +136,6 @@
 
 .black-key:active {
   background-color: #222;
-}
-
-/* SEQUENCER///////////////////////////////////////////////// */
-
-.sequencer-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  background: #333;
-  padding: 10px;
-  width: 80%;
-  justify-content: center;
-  align-items: center;
-  margin: auto;
-  border-radius: 8px;
-}
-
-.sequencer-row {
-  display: flex;
-  gap: 2px;
-}
-
-.sequencer-cell {
-  width: 40px;
-  height: 40px;
-  background: #555;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.sequencer-cell.active {
-  background: #00ff9d;
-}
-/* controls///////////////////////////////////////////////////// */
-
-.controls {
-  margin: 20px;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.control-button {
-  padding: 10px 20px;
-  font-size: 16px;
-  border-radius: 4px;
-  border: none;
-  background-color: #00ff9d;
-  color: #333;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.control-button:hover {
-  background-color: #00cc7d;
-}
-
-.current-step {
-  background: #444;
-}
-
-.current-step.active {
-  background: #00cc7d;
-}
-.sequencer-cell {
-  width: 25px; /* Reduced from 40px */
-  height: 40px;
-  background: #555;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-/* Piano key styling */
-.sequencer-cell[data-note*="#"] {
-  background: #333;
-}
-
-.sequencer-cell[data-note*="#"].active {
-  background: #008855;
-}
-
-.sequencer-cell:not([data-note*="#"]) {
-  background: #777;
-}
-
-.sequencer-cell:not([data-note*="#"]).active {
-  background: #00ff9d;
-}
-
-.current-step[data-note*="#"] {
-  background: #444;
-}
-
-.current-step:not([data-note*="#"]) {
-  background: #666;
 }
 
 /* sampler */

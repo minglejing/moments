@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const synth = new Tone.PolySynth().toDestination();
+  const synth = new Tone.Synth(Tone.FMSynth).toDestination();
 
-  // Create a 16-step sequencer with 8 different notes
-  const sequencerSteps = 16;
-  const notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+  // Create a 30-step sequencer with three octaves of C major pentatonic notes
+  const sequencerSteps = 30;
+  const notes = ["A5", "G5", "E5", "D5", "C5", "A4", "G4", "E4", "D4", "C4", "A3", "G3", "E3", "D3", "C3"];
 
   // Get the grid container
   const sequencerGrid = document.getElementById("sequencerGrid");
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       cell.addEventListener("click", () => {
         cell.classList.toggle("active");
-        synth.triggerAttackRelease(note, "8n");
+        synth.triggerAttackRelease(note, "3n");
       });
 
       rowElement.appendChild(cell);
@@ -30,24 +30,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Set up control buttons
-  document
-    .querySelector(".controls #startButton")
-    .addEventListener("click", () => {
-      Tone.start();
+  const toggleButton = document.querySelector(".controls #playButton");
+  toggleButton.addEventListener("click", async () => {
+    if (Tone.Transport.state === "started") {
+      Tone.Transport.stop();
+      toggleButton.textContent = "Play";
+    } else {
+      await Tone.start();
       Tone.Transport.start();
-    });
-
-  document.getElementById("stopButton").addEventListener("click", () => {
-    Tone.Transport.stop();
+      toggleButton.textContent = "Stop";
+    }
   });
 
   // Create the playback loop
+  let currentStep = 0;
   const sequencerLoop = new Tone.Loop((time) => {
-    const position = Tone.Transport.position.split(":");
-    console.log(position);
-    const quarterNote = parseInt(position[1]);
-    const sixteenthNote = parseInt(position[2]);
-    const currentStep = (quarterNote * 4 + sixteenthNote) % sequencerSteps;
+    console.log(time);
 
     // Remove previous column highlighting
     document.querySelectorAll(".current-step").forEach((cell) => {
@@ -65,7 +63,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document
       .querySelectorAll(`.sequencer-cell[data-step="${currentStep}"].active`)
       .forEach((cell) => {
-        synth.triggerAttackRelease(cell.dataset.note, "16n", time);
+        synth.triggerAttackRelease(cell.dataset.note, "3n", time);
       });
+
+    currentStep = (currentStep + 1) % sequencerSteps;
   }, "16n").start(0);
 });
