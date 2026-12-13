@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const synth = new Tone.Synth(Tone.FMSynth).toDestination();
+  const synth = new Tone.PolySynth(Tone.AMSynth).toDestination();
 
-  // Create a 30-step sequencer with three octaves of C major pentatonic notes
+  // Create a 30-step sequencer
   const sequencerSteps = 30;
-  const notes = ["A5", "G5", "E5", "D5", "C5", "A4", "G4", "E4", "D4", "C4", "A3", "G3", "E3", "D3", "C3"];
+  const notes = ["C5", "A4", "G4", "E4", "D4", "C4", "A3", "G3", "E3", "D3", "C3", "B2", "A2", "G2", "F2", "E2"];
 
   // Get the grid container
   const sequencerGrid = document.getElementById("sequencerGrid");
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       cell.addEventListener("click", () => {
         cell.classList.toggle("active");
-        synth.triggerAttackRelease(note, "3n");
+        synth.triggerAttackRelease(note, "2n");
       });
 
       rowElement.appendChild(cell);
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document
       .querySelectorAll(`.sequencer-cell[data-step="${currentStep}"].active`)
       .forEach((cell) => {
-        synth.triggerAttackRelease(cell.dataset.note, "3n", time);
+        synth.triggerAttackRelease(cell.dataset.note, "2n", time);
       });
 
     currentStep = (currentStep + 1) % sequencerSteps;
