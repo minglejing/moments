@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       cell.addEventListener("click", () => {
         cell.classList.toggle("active");
-        synth.triggerAttackRelease(note, "2n");
+        synth.triggerAttackRelease(note, "4n");
       });
 
       rowElement.appendChild(cell);
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document
       .querySelectorAll(`.sequencer-cell[data-step="${currentStep}"].active`)
       .forEach((cell) => {
-        synth.triggerAttackRelease(cell.dataset.note, "2n", time);
+        synth.triggerAttackRelease(cell.dataset.note, now + "8n");
       });
 
     currentStep = (currentStep + 1) % sequencerSteps;
