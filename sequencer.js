@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document
       .querySelectorAll(`.sequencer-cell[data-step="${currentStep}"].active`)
       .forEach((cell) => {
-        synth.triggerAttackRelease(cell.dataset.note, now + "8n");
+        synth.triggerAttackRelease(cell.dataset.note, "8n", time);
       });
 
     currentStep = (currentStep + 1) % sequencerSteps;
